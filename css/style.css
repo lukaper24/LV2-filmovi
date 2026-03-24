@@ -1,0 +1,290 @@
+/* =========================
+   OSNOVNI RESET I VARIJABLE
+   ========================= */
+
+:root {
+    --primary-color: #7b1e3a;
+    --secondary-color: #f4b400;
+    --background-color: #f8f6f3;
+    --surface-color: #ffffff;
+    --text-color: #222222;
+    --accent-color: #d94f4f;
+    --border-color: #d9d9d9;
+    --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --radius: 12px;
+    --max-width: 1200px;
+}
+
+/* Resetira zadane margine i paddinge preglednika */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Osnovne postavke cijele stranice */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--background-color);
+    color: var(--text-color);
+    line-height: 1.6;
+}
+
+/* =========================
+   HEADER
+   ========================= */
+
+.site-header {
+    background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+    color: white;
+    text-align: center;
+    padding: 2rem 1rem;
+}
+
+.site-header h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.site-header p {
+    font-size: 1.1rem;
+}
+
+/* =========================
+   SKRIVENA NAVIGACIJA
+   ========================= */
+
+.nav-wrapper {
+    position: relative;
+    max-width: var(--max-width);
+    margin: 1rem auto 0;
+    padding: 0 1rem;
+}
+
+.menu-toggle {
+    background-color: #2f2f2f;
+    color: white;
+    border: none;
+    padding: 0.9rem 1.3rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 8px;
+    box-shadow: var(--shadow);
+}
+
+.main-nav {
+    position: absolute;
+    top: 100%;
+    left: 1rem;
+    margin-top: 0.4rem;
+    background-color: var(--primary-color);
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    min-width: 220px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    z-index: 10;
+}
+
+.main-nav ul {
+    list-style: none;
+    padding: 1rem;
+}
+
+.main-nav li + li {
+    margin-top: 0.8rem;
+}
+
+.main-nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    display: block;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: var(--secondary-color);
+}
+
+/* Prikaz menija kada je miš na gumbu ili na samom meniju */
+.nav-wrapper:hover .main-nav {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+/* =========================
+   GLAVNI RASPORED
+   ========================= */
+
+.page-layout {
+    max-width: var(--max-width);
+    margin: 2rem auto;
+    padding: 0 1rem;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+.main-content,
+.sidebar {
+    background-color: var(--surface-color);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 1.5rem;
+}
+
+/* =========================
+   UVODNI TEKST I NASLOVI
+   ========================= */
+
+.intro {
+    margin-bottom: 2rem;
+}
+
+.intro h2,
+.movie-table-section h2,
+.sidebar h2 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.intro p,
+.sidebar p {
+    margin-bottom: 1rem;
+}
+
+/* =========================
+   TABLICA
+   ========================= */
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+    background-color: white;
+}
+
+caption {
+    caption-side: top;
+    text-align: left;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--text-color);
+}
+
+th,
+td {
+    border: 1px solid var(--border-color);
+    padding: 0.85rem;
+    text-align: left;
+}
+
+th {
+    background-color: var(--primary-color);
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f3f3f3;
+}
+
+tr:hover {
+    background-color: #fff0cc;
+    transition: background-color 0.3s ease;
+}
+
+/* =========================
+   ASIDE / SLIKA
+   ========================= */
+
+.sidebar picture,
+.sidebar img {
+    display: block;
+    width: 100%;
+}
+
+.sidebar img {
+    border-radius: var(--radius);
+    opacity: 0.95;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+    margin-bottom: 1rem;
+}
+
+.sidebar img:hover {
+    transform: scale(1.03);
+    opacity: 1;
+}
+
+/* =========================
+   GUMB
+   ========================= */
+
+.more-btn {
+    display: inline-block;
+    background-color: var(--secondary-color);
+    color: #222;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 0.8rem 1.2rem;
+    border-radius: 8px;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.more-btn:hover {
+    background-color: #ffd45c;
+    transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+   ========================= */
+
+.site-footer {
+    margin-top: 2rem;
+    background-color: #2f2f2f;
+    color: white;
+    text-align: center;
+    padding: 1rem;
+}
+
+/* =========================
+   RESPONSIVE DIZAJN
+   ========================= */
+
+@media (max-width: 900px) {
+    .page-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        order: 2;
+    }
+
+    .main-content {
+        order: 1;
+    }
+}
+
+@media (max-width: 768px) {
+    .site-header h1 {
+        font-size: 2rem;
+    }
+
+    .page-layout {
+        margin: 1rem auto;
+    }
+
+    .main-content,
+    .sidebar {
+        padding: 1rem;
+    }
+}
