@@ -9,4 +9,4 @@ Projekt sadrži:
 - galeriju slika s lightbox prikazom bez JavaScripta
 
 ## Objavljena stranica
-Link:
+Link: https://github.com/lukaper24/LV1-flimovi
