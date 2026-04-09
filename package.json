@@ -1,0 +1,24 @@
+{
+  "name": "lv2-filmovi",
+  "version": "1.0.0",
+  "description": "Tema projekta: Filmovi",
+  "main": "server.js",
+   "scripts": {
+    "start": "node server.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lukaper24/LV1-flimovi.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lukaper24/LV1-flimovi/issues"
+  },
+  "homepage": "https://github.com/lukaper24/LV1-flimovi#readme",
+  "dependencies": {
+    "ejs": "^5.0.1",
+    "express": "^5.2.1"
+  }
+}
