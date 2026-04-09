@@ -10,3 +10,6 @@ Projekt sadrži:
 
 ## Objavljena stranica
 Link: https://github.com/lukaper24/LV1-flimovi
+
+Railway:
+lv2-filmovi-production.up.railway.app
