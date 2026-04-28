@@ -3,21 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <!-- SEO meta tag: opisuje sadržaj stranice tražilicama -->
-    <meta name="description" content="Responzivna web stranica o filmovima s tablicom, galerijom i CSS grafikonima.">
+    <meta name="description" content="Responzivna web stranica o filmovima s tablicom, filtriranjem i košaricom.">
 
     <title>Filmoteka</title>
+
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- PapaParse za čitanje CSV datoteke -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
 </head>
+
 <body>
 
-    <header class="site-header">
-        <h1>Filmoteka</h1>
-        <p>Pregled odabranih filmova i njihovih osnovnih informacija</p>
-    </header>
+<header class="site-header">
+    <h1>Filmoteka</h1>
+    <p>Pregled filmova, filtriranje i košarica za posudbu</p>
+</header>
 
-    <div class="nav-wrapper">
+<div class="nav-wrapper">
     <button class="menu-toggle" aria-label="Prikaži navigaciju">☰ Menu</button>
 
     <nav class="main-nav" aria-label="Glavna navigacija">
@@ -29,117 +32,85 @@
     </nav>
 </div>
 
-    <main class="page-layout">
+<main class="page-layout">
 
-        <section class="main-content">
-            <article class="intro">
-                <h2>O filmovima</h2>
-                <p>
-                    Ova stranica prikazuje odabrane filmove i njihove osnovne podatke kao što su
-                    naslov, godina izlaska, žanr, trajanje, država i ocjena.
-                </p>
-            </article>
-
-            <article class="movie-table-section">
-                <h2>Popis filmova</h2>
-
-                <div class="table-wrapper">
-                    <table>
-                        <caption>Tablica odabranih filmova</caption>
-                        <thead>
-                            <tr>
-                                <th>ID</th>
-                                <th>Naslov</th>
-                                <th>Godina</th>
-                                <th>Žanr</th>
-                                <th>Trajanje</th>
-                                <th>Država</th>
-                                <th>Ocjena</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td>2</td>
-                                <td>Bugs Bunny's Third Movie</td>
-                                <td>1982</td>
-                                <td>Animacija</td>
-                                <td>76</td>
-                                <td>SAD</td>
-                                <td>7.7</td>
-                            </tr>
-                            <tr>
-                                <td>18</td>
-                                <td>Diner</td>
-                                <td>1982</td>
-                                <td>Komedija</td>
-                                <td>95</td>
-                                <td>SAD</td>
-                                <td>7.0</td>
-                            </tr>
-                            <tr>
-                                <td>23</td>
-                                <td>Dead-Bang</td>
-                                <td>1989</td>
-                                <td>Krimić</td>
-                                <td>109</td>
-                                <td>SAD</td>
-                                <td>6.0</td>
-                            </tr>
-                            <tr>
-                                <td>32</td>
-                                <td>Sleeping with the Enemy</td>
-                                <td>1990</td>
-                                <td>Drama</td>
-                                <td>96</td>
-                                <td>SAD</td>
-                                <td>5.0</td>
-                            </tr>
-                            <tr>
-                                <td>49</td>
-                                <td>Fail-Safe</td>
-                                <td>1964</td>
-                                <td>Drama</td>
-                                <td>110</td>
-                                <td>SAD</td>
-                                <td>8.2</td>
-                            </tr>
-                            <tr>
-                                <td>51</td>
-                                <td>Some Like It Hot</td>
-                                <td>1959</td>
-                                <td>Komedija</td>
-                                <td>120</td>
-                                <td>SAD</td>
-                                <td>9.1</td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
-            </article>
-        </section>
-
-        <aside class="sidebar" aria-label="Dodatni sadržaj o filmovima">
-            <h2>Izdvojeni vizuali</h2>
-
-            <picture>
-                <source media="(max-width: 768px)" srcset="images/film-mobile.jpg">
-                <img src="images/film-desktop.jpg"
-                     alt="Ilustracija filmske tematike stranice">
-            </picture>
-
+    <section class="main-content">
+        <article class="intro">
+            <h2>O filmovima</h2>
             <p>
-                Fotografija se prilagođava veličini ekrana kako bi stranica bila responzivna
-                i pregledna na mobilnim i desktop uređajima.
+                Ova stranica prikazuje podatke iz CSV datoteke. Korisnik može filtrirati filmove
+                prema žanru, godini i ocjeni te dodavati filmove u košaricu.
             </p>
+        </article>
 
-            <a class="more-btn" href="/slike">Pogledaj galeriju</a>
-        </aside>
+        <!-- LV3 -->
+        <article class="movie-table-section" id="lv3">
+            <h2>LV3 - Virtualna videoteka</h2>
 
-    </main>
+            <div id="filteri">
+                <input type="text" id="filter-genre" placeholder="Unesi žanr">
 
-    <footer class="site-footer">
-        <p>&copy; 2025 Filmoteka | Web programiranje</p>
-    </footer>
+                <input type="number" id="filter-year" placeholder="Godina od">
+
+                <label>
+                    Minimalna ocjena:
+                    <input type="range" id="filter-rating" min="0" max="10" step="0.1" value="0">
+                    <span id="rating-value">0</span>
+                </label>
+
+                <button id="filter-btn">Filtriraj</button>
+                <button id="reset-btn">Reset</button>
+            </div>
+
+            <div class="table-wrapper">
+                <table id="filmovi-tablica">
+                    <caption>Tablica filmova iz CSV datoteke</caption>
+                    <thead>
+                        <tr>
+                            <th>Naslov</th>
+                            <th>Godina</th>
+                            <th>Žanr</th>
+                            <th>Trajanje</th>
+                            <th>Država</th>
+                            <th>Ocjena</th>
+                            <th>Akcija</th>
+                        </tr>
+                    </thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </article>
+    </section>
+
+    <aside class="sidebar" aria-label="Dodatni sadržaj o filmovima">
+        <h2>Izdvojeni vizuali</h2>
+
+        <picture>
+            <source media="(max-width: 768px)" srcset="images/film-mobile.jpg">
+            <img src="images/film-desktop.jpg" alt="Ilustracija filmske tematike stranice">
+        </picture>
+
+        <p>
+            Fotografija se prilagođava veličini ekrana kako bi stranica bila responzivna
+            i pregledna na mobilnim i desktop uređajima.
+        </p>
+
+        <a class="more-btn" href="/slike">Pogledaj galeriju</a>
+
+        <div id="kosarica">
+            <h3>Moja košarica</h3>
+            <ul id="lista-kosarice"></ul>
+            <button id="potvrdi-kosaricu">Potvrdi odabir</button>
+        </div>
+    </aside>
+
+</main>
+
+<footer class="site-footer">
+    <p>&copy; 2025 Filmoteka | Web programiranje</p>
+</footer>
+
+<script src="script.js"></script>
 
 </body>
 </html>
